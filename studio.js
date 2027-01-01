@@ -234,7 +234,10 @@ el('zip').onchange=async e=>{
     rebuild();select('');notify('Opened '+list.length+' projects and '+images.size+' images.');
   }catch(err){notify('Could not open this site. '+err.message,true)}
 };
+// Fetch the same version as the page when exporting static files through a CDN.
+const release = new URL(document.currentScript.src).search;
 async function fetchAsset(path,optional=false){
+  if(!optional && /\.(?:js|css)$/.test(path))path+=release;
   const res=await fetch(path,{cache:'no-store',mode:'same-origin',redirect:'error'});
   if(optional&&res.status===404)return null;
   if(!res.ok)throw Error('Could not read '+path+' ('+res.status+').');
