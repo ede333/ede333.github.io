@@ -1,142 +1,20 @@
-<!DOCTYPE html>
-<html lang="pt">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ede</title>
-
-  <!-- Bootstrap -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
-
-  <!-- CSS -->
-  <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101010">
+  <title>EDE — Portfolio</title>
+  <link rel="icon" href="marca.svg">
+  <link rel="preload" as="font" href="fonts/inter.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script defer src="projects.js"></script>
+  <script defer src="catalog.js"></script>
+  <script defer src="site.js"></script>
 </head>
-<body class="dark-theme">
-
-  <!-- Header injetado via JS -->
-  <div id="site-header"></div>
-
-  <main class="container py-5 fade-in">
-    <div class="row g-4">
-
-      <div class="col-md-4">
-        <a href="wakeup.html" class="project-card">
-          <img src="assets/img/wakeup/DSCF0914.jpg" class="img-fluid rounded" alt="Peregrinação">
-        </a>
-      </div>
-
-      <div class="col-md-4">
-        <a href="datacinstal.html" class="project-card">
-          <img src="assets/img/datacInstal/IMGP0309.jpg" class="img-fluid rounded" alt="Peregrinação">
-        </a>
-      </div>
-
-      <div class="col-md-4">
-        <a href="datac.html" class="project-card">
-          <img src="assets/img/datac/IMG_9563.jpg" class="img-fluid rounded" alt="Peregrinação">
-        </a>
-      </div>
-
-      <div class="col-md-4">
-        <a href="silencio.html" class="project-card">
-          <img src="assets/img/Silencio/4.JPG" class="img-fluid rounded" alt="Peregrinação">
-        </a>
-      </div>
-
-      <div class="col-md-4">
-        <a href="tvdata.html" class="project-card">
-          <img src="assets/img/tvdata/4.png" class="img-fluid rounded" alt="Peregrinação">
-        </a>
-      </div>
-
-      <div class="col-md-4">
-        <a href="die.html" class="project-card">
-          <img src="assets/img/die/1.png" class="img-fluid rounded" alt="Peregrinação">
-        </a>
-      </div>
-
-      <div class="col-md-4">
-        <a href="live.html" class="project-card">
-          <img src="assets/img/live/TDMovieOut.0.png" class="img-fluid rounded" alt="Peregrinação">
-        </a>
-      </div>
-
-      <div class="col-md-4">
-        <a href="meteorito.html" class="project-card">
-          <img src="assets/img/meteorito/4.jpg" class="img-fluid rounded" alt="Peregrinação">
-        </a>
-      </div>
-
-      <div class="col-md-4">
-        <a href="vsh1.html" class="project-card">
-          <img src="assets/img/vhs1/1.png" class="img-fluid rounded" alt="Peregrinação">
-        </a>
-      </div>
-
-      <div class="col-md-4">
-        <a href="analogos.html" class="project-card">
-          <img src="assets/img/analogos/TDMovieOut.11.jpg" class="img-fluid rounded" alt="Peregrinação">
-        </a>
-      </div>
-
-      <div class="col-md-4">
-        <a href="water.html" class="project-card">
-          <img src="assets/img/weightwater/1.jpg" class="img-fluid rounded" alt="Peregrinação">
-        </a>
-      </div>
-
-      <div class="col-md-4">
-        <a href="univarios.html" class="project-card">
-          <img src="assets/img/univarios/1.png" class="img-fluid rounded" alt="Peregrinação">
-        </a>
-      </div>
-
-      <div class="col-md-4">
-        <a href="scanner.html" class="project-card">
-          <img src="assets/img/scanner/1.png" class="img-fluid rounded" alt="Peregrinação">
-        </a>
-      </div>
-
-      <div class="col-md-4">
-        <a href="ontime.html" class="project-card">
-          <img src="assets/img/ontime/5.jpg" class="img-fluid rounded" alt="Peregrinação">
-        </a>
-      </div>
-
-      <div class="col-md-4">
-        <a href="25abril.html" class="project-card">
-          <img src="assets/img/25abril/abril4.jpg" class="img-fluid rounded" alt="Peregrinação">
-        </a>
-      </div>
-
-      <div class="col-md-4">
-        <a href="limited.html" class="project-card">
-          <img src="assets/img/mediajam/3.JPG" class="img-fluid rounded" alt="Voz do Vento">
-        </a>
-      </div>
-
-      <div class="col-md-4">
-        <a href="nucleos.html" class="project-card">
-          <img src="assets/img/diadaesmad/1.jpg" class="img-fluid rounded" alt="Analógicos">
-        </a>
-      </div>
-
-      <div class="col-md-4">
-        <a href="ilusionismo.html" class="project-card">
-          <img src="assets/img/ilusionismo/4.jpeg" class="img-fluid rounded" alt="Peregrinação">
-        </a>
-      </div>
-
-    </div>
-  </main>
-
-  <!-- Footer injetado via JS -->
-  <div id="site-footer"></div>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="script.js"></script>
+<body>
+  <header id="top"></header>
+  <main id="main"></main>
+  <noscript>Please enable JavaScript to browse the portfolio.</noscript>
 </body>
 </html>

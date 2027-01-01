@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>EDE — Page not found</title>
+  <script>
+    // Keep bookmarks from the former GitHub Pages site working.
+    const match = location.pathname.match(/^\/([a-z0-9]+)(?:\.html)?\/?$/i);
+    if (match) {
+      const slug = match[1].toLowerCase();
+      const works = ['wakeup','datacinstal','datac','silencio','tvdata','die','live','meteorito','vsh1','analogos','water','univarios','scanner','ontime','25abril','limited','nucleos','ilusionismo'];
+      const archive = ['arena','ctoe','e2s','otima','outher','pegadas','synths'];
+      if (works.includes(slug)) location.replace('/#gallery/project/'+String(works.indexOf(slug)+1).padStart(2,'0'));
+      else if (archive.includes(slug)) location.replace('/arquivo.html#'+(archive.indexOf(slug)+1));
+      else if (slug==='about') location.replace('/#gallery/about');
+      else if (slug==='discografia') location.replace('/#gallery/discography');
+    }
+  </script>
+  <link rel="icon" href="/marca.svg">
+  <link rel="stylesheet" href="/site.css">
+  <style>body{background:#101010;color:#eee}main{margin:12vh 5vw}h1{font:400 8vw SerifDisplay,serif}a{display:inline-block;margin-top:3em;border-bottom:1px solid}</style>
+</head>
+<body class="gallery">
+  <main><p>EDE / 404</p><h1>Page not found</h1><a href="/">← Back to gallery</a></main>
+</body>
+</html>

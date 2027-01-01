@@ -1,0 +1,43 @@
+[hidden]{display:none!important}
+#gate{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:70svh;padding-top:5vh}
+main h1{font:400 clamp(58px,8.5vw,154px)/1 SerifDisplay,serif;letter-spacing:-.043em;margin:2.5vw 0 3vw;overflow-wrap:anywhere;outline:none}
+#access{width:min(100%,440px)}
+#access label,.row span,.row small,sup{font:400 clamp(12px,.96vw,18px) Mono,monospace;text-transform:uppercase;letter-spacing:.025em}
+#access label{color:#aaa}
+.field,.field button,.bar{display:flex;align-items:center;gap:14px}
+.field{border-bottom:1px solid #838383;min-height:62px}
+.field:focus-within{border-color:var(--ink)}
+.field>svg{color:#bbb;flex:none}
+input{flex:1;min-width:0;background:none;color:var(--ink);border:0;outline:0;font:400 18px Inter,Arial,sans-serif;letter-spacing:.17em;padding:12px 0}
+input::placeholder{font-size:16px;letter-spacing:-.025em;color:#999}
+.field button{gap:10px;padding:12px 0}
+.field button svg,#feedback,.row:hover,.back:hover,#lock:hover,.field button:hover,.copy a{color:var(--accent)}
+.field button:disabled{opacity:.5}
+#feedback{min-height:2em;padding-top:12px;font-size:14px}
+.bar{margin-top:5vw;justify-content:space-between}
+#lock{margin-left:auto;border-bottom:1px solid #777;padding:6px 0}
+sup{vertical-align:top;display:inline-block;margin:1.55em 0 0 .9em}
+.row{display:grid;grid-template-columns:4vw 1fr 18vw 13vw 2em;align-items:center;gap:12px;padding:1.45vw .4vw;border-top:1px solid var(--rule)}
+.row:last-child{border-bottom:1px solid var(--rule)}
+.row small,.row span,.back{color:#bababa}
+.row strong{font-size:clamp(22px,2.1vw,40px);font-weight:490;line-height:1.16;letter-spacing:-.045em}
+.row b{font:400 28px Inter;opacity:1}
+.copy{max-width:900px;margin:2em auto 4em;font-size:clamp(16px,1.34vw,23px);line-height:1.55}
+.copy p{margin:1em 0}
+.copy h3{margin:2em 0 .55em;font-weight:550;letter-spacing:-.04em;font-size:1.55em}
+.copy img,.copy video{display:block;margin:20px auto;width:auto;max-width:100%;height:auto;max-height:85svh;object-fit:contain}
+.copy video{width:100%}
+.copy a{text-decoration:underline;text-underline-offset:.25em}
+@media(max-width:760px){
+  #gate{min-height:65svh}
+  #access{max-width:90%}
+  .field{gap:9px}
+  .field button{gap:5px;font-size:14px}
+  input::placeholder{font-size:15px}
+  .bar{margin-top:40px}
+  main h1{margin:25px 0 36px;font-size:13vw}
+  sup{margin:.65em 0 0 .5em}
+  .row{padding:20px 0;grid-template-columns:23px 1fr 94px 15px;gap:8px}
+  .row strong{font-size:18px;overflow-wrap:anywhere}
+  .row span{display:none}.row small{font-size:10px}.row b{font-size:18px}
+}
