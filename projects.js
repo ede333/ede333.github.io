@@ -38,7 +38,8 @@ const projects = [
     "cover": "assets/img/datac/IMG_9563.jpg",
     "photos": [
       "assets/img/datac/IMG_9565.jpg",
-      "assets/img/datac/IMG_9567.jpg"
+      "assets/img/datac/IMG_9567.jpg",
+      "assets/img/datac/IMG_9563.jpg"
     ]
   },
   {
@@ -52,7 +53,9 @@ const projects = [
     "cover": "assets/img/Silencio/4.JPG",
     "photos": [
       "assets/img/Silencio/1.HEIC",
-      "assets/img/Silencio/3.HEIC"
+      "assets/img/Silencio/3.HEIC",
+      "assets/img/Silencio/2.HEIC",
+      "assets/img/Silencio/4.JPG"
     ]
   },
   {
@@ -66,7 +69,9 @@ const projects = [
     "cover": "assets/img/tvdata/4.png",
     "photos": [
       "assets/img/tvdata/3.png",
-      "assets/img/tvdata/4.png"
+      "assets/img/tvdata/4.png",
+      "assets/img/tvdata/1.png",
+      "assets/img/tvdata/2.png"
     ]
   },
   {
@@ -94,7 +99,9 @@ const projects = [
     "cover": "assets/img/live/TDMovieOut.0.png",
     "photos": [
       "assets/img/live/TDMovieOut.0.png",
-      "assets/img/live/5.png"
+      "assets/img/live/5.png",
+      "assets/img/live/3.png",
+      "assets/img/live/4.png"
     ]
   },
   {
@@ -108,7 +115,12 @@ const projects = [
     "cover": "assets/img/meteorito/4.jpg",
     "photos": [
       "assets/img/meteorito/1.jpg",
-      "assets/img/meteorito/2.jpg"
+      "assets/img/meteorito/2.jpg",
+      "assets/img/meteorito/3.jpg",
+      "assets/img/meteorito/4.jpg",
+      "assets/img/meteorito/5.jpg",
+      "assets/img/meteorito/cartaz2.jpg",
+      "assets/img/meteorito/cartaz.jpg"
     ]
   },
   {
@@ -136,7 +148,26 @@ const projects = [
     "cover": "assets/img/analogos/TDMovieOut.11.jpg",
     "photos": [
       "assets/img/analogos/f.jpg",
-      "assets/img/analogos/e.jpg"
+      "assets/img/analogos/e.jpg",
+      "assets/img/analogos/1.jpg",
+      "assets/img/analogos/c.jpg",
+      "assets/img/analogos/d.jpg",
+      "assets/img/analogos/g.jpg",
+      "assets/img/analogos/logo1.jpeg",
+      "assets/img/analogos/TDMovieOut.0.5.jpg",
+      "assets/img/analogos/TDMovieOut.0.jpg",
+      "assets/img/analogos/TDMovieOut.1.jpg",
+      "assets/img/analogos/TDMovieOut.2.jpg",
+      "assets/img/analogos/TDMovieOut.5.jpg",
+      "assets/img/analogos/TDMovieOut.8.jpg",
+      "assets/img/analogos/TDMovieOut.10.jpg",
+      "assets/img/analogos/TDMovieOut.11.jpg",
+      "assets/img/analogos/TDMovieOut.13.jpg",
+      "assets/img/analogos/TDMovieOut.16.jpg",
+      "assets/img/analogos/TDMovieOut.17.jpg",
+      "assets/img/analogos/TDMovieOut.19.jpg",
+      "assets/img/analogos/TDMovieOut.20.jpg",
+      "assets/img/analogos/TDMovieOut.21.jpg"
     ]
   },
   {
@@ -150,7 +181,12 @@ const projects = [
     "cover": "assets/img/weightwater/1.jpg",
     "photos": [
       "assets/img/weightwater/2.jpg",
-      "assets/img/weightwater/6.jpg"
+      "assets/img/weightwater/6.jpg",
+      "assets/img/weightwater/1.jpg",
+      "assets/img/weightwater/3.jpg",
+      "assets/img/weightwater/4.jpg",
+      "assets/img/weightwater/5.JPG",
+      "assets/img/weightwater/matslab.png"
     ]
   },
   {
@@ -163,7 +199,8 @@ const projects = [
     "credits": "",
     "cover": "assets/img/univarios/1.png",
     "photos": [
-      "assets/img/univarios/1.png"
+      "assets/img/univarios/1.png",
+      "assets/img/univarios/RHMY6187.PNG"
     ]
   },
   {
@@ -177,7 +214,15 @@ const projects = [
     "cover": "assets/img/scanner/1.png",
     "photos": [
       "assets/img/scanner/1.png",
-      "assets/img/scanner/4.jpeg"
+      "assets/img/scanner/4.jpeg",
+      "assets/img/scanner/2.png",
+      "assets/img/scanner/3.png",
+      "assets/img/scanner/5.jpeg",
+      "assets/img/scanner/6.jpeg",
+      "assets/img/scanner/pems.jpg",
+      "assets/img/scanner/poster1.jpg",
+      "assets/img/scanner/poster2.jpg",
+      "assets/img/scanner/posters.png"
     ]
   },
   {
@@ -191,7 +236,19 @@ const projects = [
     "cover": "assets/img/ontime/5.jpg",
     "photos": [
       "assets/img/ontime/5.jpg",
-      "assets/img/ontime/1.jpg"
+      "assets/img/ontime/1.jpg",
+      "assets/img/ontime/2.jpg",
+      "assets/img/ontime/3.jpg",
+      "assets/img/ontime/4.jpg",
+      "assets/img/ontime/6.jpg",
+      "assets/img/ontime/7.jpg",
+      "assets/img/ontime/9.jpg",
+      "assets/img/ontime/10.jpg",
+      "assets/img/ontime/11.jpg",
+      "assets/img/ontime/12.jpg",
+      "assets/img/ontime/13.jpg",
+      "assets/img/ontime/14.jpg",
+      "assets/img/ontime/poster.png"
     ]
   },
   {
@@ -205,7 +262,13 @@ const projects = [
     "cover": "assets/img/25abril/abril4.jpg",
     "photos": [
       "assets/img/25abril/abril4.jpg",
-      "assets/img/25abril/abril7.jpg"
+      "assets/img/25abril/abril7.jpg",
+      "assets/img/25abril/abril1.jpg",
+      "assets/img/25abril/abril3.jpg",
+      "assets/img/25abril/abril5.jpg",
+      "assets/img/25abril/abril6.jpg",
+      "assets/img/25abril/poster2.png",
+      "assets/img/25abril/poster.png"
     ]
   },
   {
@@ -219,7 +282,16 @@ const projects = [
     "cover": "assets/img/mediajam/3.JPG",
     "photos": [
       "assets/img/mediajam/6.jpg",
-      "assets/img/mediajam/1.JPG"
+      "assets/img/mediajam/1.JPG",
+      "assets/img/mediajam/2.jpg",
+      "assets/img/mediajam/3.JPG",
+      "assets/img/mediajam/4.JPG",
+      "assets/img/mediajam/5.jpg",
+      "assets/img/mediajam/10.JPG",
+      "assets/img/mediajam/11.jpg",
+      "assets/img/mediajam/17.JPG",
+      "assets/img/mediajam/intermidiartes2024.png",
+      "assets/img/mediajam/madjamfest.jpeg"
     ]
   },
   {
@@ -233,7 +305,12 @@ const projects = [
     "cover": "assets/img/diadaesmad/1.jpg",
     "photos": [
       "assets/img/diadaesmad/1.jpg",
-      "assets/img/diadaesmad/4.jpg"
+      "assets/img/diadaesmad/4.jpg",
+      "assets/img/diadaesmad/2.jpg",
+      "assets/img/diadaesmad/3.jpg",
+      "assets/img/diadaesmad/5.jpg",
+      "assets/img/diadaesmad/diadaesmad.png",
+      "assets/img/diadaesmad/poster.png"
     ]
   },
   {
@@ -247,7 +324,10 @@ const projects = [
     "cover": "assets/img/ilusionismo/4.jpeg",
     "photos": [
       "assets/img/ilusionismo/4.jpeg",
-      "assets/img/ilusionismo/2.jpeg"
+      "assets/img/ilusionismo/2.jpeg",
+      "assets/img/ilusionismo/1.jpeg",
+      "assets/img/ilusionismo/3.jpeg",
+      "assets/img/ilusionismo/5.jpeg"
     ]
   }
 ];

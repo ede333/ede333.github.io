@@ -25,7 +25,7 @@ sup{vertical-align:top;display:inline-block;margin:1.55em 0 0 .9em}
 .copy{max-width:900px;margin:2em auto 4em;font-size:clamp(16px,1.34vw,23px);line-height:1.55}
 .copy p{margin:1em 0}
 .copy h3{margin:2em 0 .55em;font-weight:550;letter-spacing:-.04em;font-size:1.55em}
-.copy img,.copy video{display:block;margin:20px auto;width:auto;max-width:100%;height:auto;max-height:85svh;object-fit:contain}
+.copy img,.copy video{display:block;margin:20px auto;width:100%;max-width:100%;height:auto;max-height:85svh;object-fit:contain}
 .copy video{width:100%}
 .copy a{text-decoration:underline;text-underline-offset:.25em}
 @media(max-width:760px){

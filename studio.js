@@ -62,6 +62,7 @@ function startStudio(){
 // Only the site bundle is copied. Browser storage and wallet sessions are never read.
 const coreFiles = [
   "index.html",
+  ...Object.values(photoInfo).map(info=>info[2]).filter(Boolean),
   "site.css",
   "site.js",
   "catalog.js",
@@ -139,6 +140,8 @@ function update(){
   el('frame').textContent=el('title').value||'Untitled';
   el('line').textContent=el('category').value+' / '+el('year').value;
 }
+// Previews are for the editor only. Keep the original data for exports.
+const previewFor=path=>photoInfo[path]?.[2];
 const urls=[];
 let revision=0;
 async function draw(){
@@ -151,7 +154,7 @@ async function draw(){
   const paths=[...new Set([cover,...photos].filter(Boolean))];
   if(hosted){
     for(const path of paths){
-      if(!images.has(path)&&!temp.has(path)){
+      if(!previewFor(path)&&!images.has(path)&&!temp.has(path)){
         try {
           const blob=await fetchAsset(path,true);
           if(rev!==revision)return;
@@ -160,10 +163,11 @@ async function draw(){
       }
     }
   }
-  const available=paths.filter(p=>temp.has(p)||images.has(p));
+  const available=paths.filter(p=>previewFor(p)||temp.has(p)||images.has(p));
   el('count').textContent=paths.length?available.length+' / '+paths.length+' images loaded':'No photos';
   el('hint').textContent=available.length<paths.length?'Original paths are preserved. Import the original img folder to include missing photos.':'Choose photos together. Click a thumbnail to set the cover.';
   const thumb=async path=>{
+    if(previewFor(path))return previewFor(path);
     const file=temp.get(path)||images.get(path);
     if(!file)return null;
     const blob=file instanceof Blob?file:new Blob([await file.async('uint8array')]);
@@ -297,7 +301,7 @@ el('zip').onchange=async e=>{
 };
 // Fetch the same version as the page when exporting static files through a CDN.
 async function fetchAsset(path,optional=false){
-  if(!optional && /\.(?:js|css)$/.test(path))path+=path==='studio.js'?release:'?v=7db4c66';
+  if(!optional && /\.(?:js|css)$/.test(path))path+=release;
   const res=await fetch(path,{cache:'no-store',mode:'same-origin',redirect:'error'});
   if(optional&&res.status===404)return null;
   if(!res.ok)throw Error('Could not read '+path+' ('+res.status+').');

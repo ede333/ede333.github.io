@@ -33,12 +33,14 @@ const desc = i => `${works[i][0]} · ${type(i)} · ${works[i][1]}`;
 // Use a placeholder only if the original photo is unavailable.
 const missing = new Set();
 function image(i, path=projects[i].cover, alt='', fallback=backup(i)){
-  const attrs=missing.has(path) ? `src="${src(fallback)}" data-placeholder` : `src="${esc(path)}" data-backup="${fallback}"`;
+  const preview=photoInfo[path]?.[2];
+  const attrs=missing.has(path) ? `src="${src(fallback)}" data-placeholder` : `${preview?'srcset="'+preview+'" ':''}src="${esc(path)}" data-backup="${fallback}"`;
   return `<img draggable="false" style="--focus:${fallback===0?62:50}%" ${attrs} alt="${alt}">`;
 }
 document.addEventListener('error',event=>{
   const img=event.target;
   if(!img.matches?.('img[data-backup]'))return;
+  if(img.hasAttribute('srcset')){img.removeAttribute('srcset');return}
   missing.add(img.getAttribute('src'));
   const i=Number(img.dataset.backup);
   delete img.dataset.backup;
@@ -46,36 +48,34 @@ document.addEventListener('error',event=>{
   img.src=src(i);
 },true);
 
-async function loadPhoto(path){
-  if(missing.has(path))return null;
-  const img=new Image();
-  img.src=path;
-  try{
-    await img.decode();
-    return img;
-  }catch{
-    missing.add(path);
-    return null;
-  }
-}
-async function projectPhotos(i,container){
-  const {photos,cover}=projects[i];
-  const shots=(await Promise.all(photos.map(loadPhoto))).filter(Boolean);
-  if(!shots.length){
-    const fallback=await loadPhoto(cover);
-    if(fallback)shots.push(fallback);
-  }
-  if(!container.isConnected)return;
-  if(!shots.length){
-    container.innerHTML=image(i,cover,'Placeholder visual');
-    container.closest('.detail').querySelector('.prototype').hidden=false;
-    return;
-  }
-  shots.forEach((img,j)=>{
-    img.alt=projects[i].title+' — photograph '+(j+1);
+function projectPhotos(i,container){
+  const {photos,cover,title}=projects[i];
+  const paths=photos.length?photos:[cover];
+  container.classList.add('loaded');
+  paths.forEach((path,j)=>{
+    const img=new Image();
+    const [width,height,preview]=photoInfo[path]||[];
+    if(width && height){img.width=width;img.height=height}
+    img.alt=title+' — '+(j+1)+' / '+paths.length;
+    img.loading=j?'lazy':'eager';
+    img.decoding='async';
+    img.onerror=()=>{
+      if(img.hasAttribute('srcset')){img.removeAttribute('srcset');return}
+      img.remove();
+      if(!container.childElementCount && container.isConnected){
+        container.innerHTML=image(i,cover,'Project cover');
+        const coverImg=container.firstElementChild;
+        const warn=()=>container.closest('.detail').querySelector('.prototype').hidden=false;
+        if(coverImg.hasAttribute('data-placeholder'))warn();
+        else coverImg.addEventListener('load',()=>{
+          if(coverImg.hasAttribute('data-placeholder'))warn();
+        });
+      }
+    };
+    if(preview)img.srcset=preview;
+    img.src=path;
     container.append(img);
   });
-  container.classList.add('loaded');
 }
 function header(){
   const tabs=['work','discography','about'];

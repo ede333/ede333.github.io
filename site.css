@@ -95,7 +95,7 @@ b{font-weight:400;opacity:.6}
 .detail article,.about{display:grid;grid-template-columns:1.32fr 1fr;gap:5vw;align-items:start}
 .still{aspect-ratio:1.52}
 .still.loaded{aspect-ratio:auto;display:grid;gap:18px;min-width:0}
-.still.loaded img{height:auto;max-height:76svh;object-fit:contain}
+.still.loaded img{min-width:0;width:100%;height:auto;max-height:76svh;object-fit:contain}
 .detail article{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr)}
 @media(min-width:761px){.still.loaded:has(img+img)+.notes{align-self:start;position:sticky;top:3vw}}
 .notes{align-self:center}
@@ -235,3 +235,11 @@ b{font-weight:400;opacity:.6}
 .announcement h1,.piece-name,.entry strong{overflow-wrap:anywhere}
 .notes p{white-space:pre-line;overflow-wrap:anywhere}
 @media(max-width:760px){.announcement h1.extended{font-size:min(8vw,6vh)}}
+
+/* Put the project details after the first photograph on narrow screens. */
+@media(max-width:760px){
+  .detail article:has(.still.loaded){display:flex;flex-direction:column;gap:18px;align-items:stretch}
+  .detail .still.loaded{display:contents}
+  .detail .still.loaded img:first-child{order:-2}
+  .detail .still.loaded+.notes{order:-1;align-self:stretch;margin:8px 0 16px}
+}
