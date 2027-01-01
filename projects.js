@@ -52,10 +52,8 @@ const projects = [
     "credits": "",
     "cover": "assets/img/Silencio/4.JPG",
     "photos": [
-      "assets/img/Silencio/1.HEIC",
-      "assets/img/Silencio/3.HEIC",
-      "assets/img/Silencio/2.HEIC",
-      "assets/img/Silencio/4.JPG"
+      "assets/img/Silencio/4.JPG",
+      "assets/img/Silencio/1.HEIC"
     ]
   },
   {
@@ -70,7 +68,6 @@ const projects = [
     "photos": [
       "assets/img/tvdata/3.png",
       "assets/img/tvdata/4.png",
-      "assets/img/tvdata/1.png",
       "assets/img/tvdata/2.png"
     ]
   },
@@ -96,7 +93,7 @@ const projects = [
     "video": "TczCKtIYLQc",
     "description": "Visuals for the single “Live”.",
     "credits": "",
-    "cover": "assets/img/live/TDMovieOut.0.png",
+    "cover": "assets/img/live/3.png",
     "photos": [
       "assets/img/live/TDMovieOut.0.png",
       "assets/img/live/5.png",
@@ -112,15 +109,10 @@ const projects = [
     "video": "8rD2RAjteOg",
     "description": "We bought a supposed meteorite with magical properties. The seller told us it could only be activated by sound. In a cold, smoke-filled basement at Sonoscopia we tried to awaken it with noise and distortion. Ear protection was mandatory and visits were limited to ten minutes.",
     "credits": "David Amaral · Diogo Nóbrega · Diogo Ferreira",
-    "cover": "assets/img/meteorito/4.jpg",
+    "cover": "assets/img/meteorito/1.jpg",
     "photos": [
       "assets/img/meteorito/1.jpg",
-      "assets/img/meteorito/2.jpg",
-      "assets/img/meteorito/3.jpg",
-      "assets/img/meteorito/4.jpg",
-      "assets/img/meteorito/5.jpg",
-      "assets/img/meteorito/cartaz2.jpg",
-      "assets/img/meteorito/cartaz.jpg"
+      "assets/img/meteorito/2.jpg"
     ]
   },
   {
@@ -147,12 +139,8 @@ const projects = [
     "credits": "",
     "cover": "assets/img/analogos/TDMovieOut.11.jpg",
     "photos": [
-      "assets/img/analogos/f.jpg",
-      "assets/img/analogos/e.jpg",
-      "assets/img/analogos/1.jpg",
       "assets/img/analogos/c.jpg",
-      "assets/img/analogos/d.jpg",
-      "assets/img/analogos/g.jpg",
+      "assets/img/analogos/1.jpg",
       "assets/img/analogos/logo1.jpeg",
       "assets/img/analogos/TDMovieOut.0.5.jpg",
       "assets/img/analogos/TDMovieOut.0.jpg",
@@ -185,8 +173,7 @@ const projects = [
       "assets/img/weightwater/1.jpg",
       "assets/img/weightwater/3.jpg",
       "assets/img/weightwater/4.jpg",
-      "assets/img/weightwater/5.JPG",
-      "assets/img/weightwater/matslab.png"
+      "assets/img/weightwater/5.JPG"
     ]
   },
   {
@@ -199,8 +186,7 @@ const projects = [
     "credits": "",
     "cover": "assets/img/univarios/1.png",
     "photos": [
-      "assets/img/univarios/1.png",
-      "assets/img/univarios/RHMY6187.PNG"
+      "assets/img/univarios/1.png"
     ]
   },
   {
@@ -218,11 +204,7 @@ const projects = [
       "assets/img/scanner/2.png",
       "assets/img/scanner/3.png",
       "assets/img/scanner/5.jpeg",
-      "assets/img/scanner/6.jpeg",
-      "assets/img/scanner/pems.jpg",
-      "assets/img/scanner/poster1.jpg",
-      "assets/img/scanner/poster2.jpg",
-      "assets/img/scanner/posters.png"
+      "assets/img/scanner/6.jpeg"
     ]
   },
   {
@@ -247,8 +229,7 @@ const projects = [
       "assets/img/ontime/11.jpg",
       "assets/img/ontime/12.jpg",
       "assets/img/ontime/13.jpg",
-      "assets/img/ontime/14.jpg",
-      "assets/img/ontime/poster.png"
+      "assets/img/ontime/14.jpg"
     ]
   },
   {
@@ -266,9 +247,7 @@ const projects = [
       "assets/img/25abril/abril1.jpg",
       "assets/img/25abril/abril3.jpg",
       "assets/img/25abril/abril5.jpg",
-      "assets/img/25abril/abril6.jpg",
-      "assets/img/25abril/poster2.png",
-      "assets/img/25abril/poster.png"
+      "assets/img/25abril/abril6.jpg"
     ]
   },
   {
@@ -289,9 +268,7 @@ const projects = [
       "assets/img/mediajam/5.jpg",
       "assets/img/mediajam/10.JPG",
       "assets/img/mediajam/11.jpg",
-      "assets/img/mediajam/17.JPG",
-      "assets/img/mediajam/intermidiartes2024.png",
-      "assets/img/mediajam/madjamfest.jpeg"
+      "assets/img/mediajam/17.JPG"
     ]
   },
   {
@@ -307,10 +284,7 @@ const projects = [
       "assets/img/diadaesmad/1.jpg",
       "assets/img/diadaesmad/4.jpg",
       "assets/img/diadaesmad/2.jpg",
-      "assets/img/diadaesmad/3.jpg",
-      "assets/img/diadaesmad/5.jpg",
-      "assets/img/diadaesmad/diadaesmad.png",
-      "assets/img/diadaesmad/poster.png"
+      "assets/img/diadaesmad/3.jpg"
     ]
   },
   {

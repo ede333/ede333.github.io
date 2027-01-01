@@ -48,20 +48,43 @@ document.addEventListener('error',event=>{
   img.src=src(i);
 },true);
 
+// The gallery crops only the displayed frame. Open a photo to see the full composition.
+function showPhoto(img){
+  const viewer=document.createElement('dialog');
+  viewer.className='photo-viewer';
+  viewer.setAttribute('aria-label',img.alt);
+  const full=new Image();
+  full.src=img.currentSrc||img.src;
+  full.alt=img.alt;
+  const close=document.createElement('button');
+  close.type='button';
+  close.setAttribute('aria-label','Close photograph');
+  close.innerHTML=icon('close');
+  viewer.append(full,close);
+  viewer.onclick=()=>viewer.close();
+  viewer.onclose=()=>viewer.remove();
+  document.body.append(viewer);
+  viewer.showModal();
+}
 function projectPhotos(i,container){
   const {photos,cover,title}=projects[i];
   const paths=photos.length?photos:[cover];
   container.classList.add('loaded');
   paths.forEach((path,j)=>{
+    const frame=document.createElement('button');
+    frame.type='button';
+    frame.className='photo-frame';
     const img=new Image();
     const [width,height,preview]=photoInfo[path]||[];
     if(width && height){img.width=width;img.height=height}
     img.alt=title+' — '+(j+1)+' / '+paths.length;
+    frame.setAttribute('aria-label','View full photograph · '+img.alt);
+    frame.onclick=()=>showPhoto(img);
     img.loading=j?'lazy':'eager';
     img.decoding='async';
     img.onerror=()=>{
       if(img.hasAttribute('srcset')){img.removeAttribute('srcset');return}
-      img.remove();
+      frame.remove();
       if(!container.childElementCount && container.isConnected){
         container.innerHTML=image(i,cover,'Project cover');
         const coverImg=container.firstElementChild;
@@ -74,7 +97,8 @@ function projectPhotos(i,container){
     };
     if(preview)img.srcset=preview;
     img.src=path;
-    container.append(img);
+    frame.append(img);
+    container.append(frame);
   });
 }
 function header(){
@@ -229,6 +253,7 @@ function more(){
   main.innerHTML+=`<a class="return" href="${url()}">${icon('prev')}${label('work')}</a>`;
 }
 function render(keepScroll=false){
+  $('dialog.photo-viewer')?.close();
   const [path]=location.hash.slice(1).split('?');
   const [v,s,id]=path.split('/');
   const view=({palco:'stage',galeria:'gallery',indice:'index'})[v]||v;
@@ -261,6 +286,7 @@ function render(keepScroll=false){
   }
 }
 window.addEventListener('keydown',e=>{
+  if($('dialog.photo-viewer[open]'))return;
   if(e.key==='Escape'){
     if($('.expanded'))$('#hamb').click();
     else if(page!=='work')location.hash=url();
