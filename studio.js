@@ -1,3 +1,64 @@
+'use strict';
+(()=>{
+const release = new URL(document.currentScript.src).search;
+const gate = document.getElementById('access');
+const password = document.getElementById('password');
+const feedback = document.getElementById('feedback');
+const unlock = document.getElementById('unlock');
+let leaving = false;
+
+// Only mount the editor form after successful authenticated decryption.
+// Payload layout: 16-byte salt, 12-byte IV, ciphertext with GCM tag.
+async function openForm(secret){
+  const packed=Uint8Array.from(atob(gate.dataset.form),c=>c.charCodeAt(0));
+  const enc=new TextEncoder();
+  const base=await crypto.subtle.importKey('raw',enc.encode(secret),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({
+    name:'PBKDF2',salt:packed.slice(0,16),iterations:600000,hash:'SHA-256'
+  },base,{name:'AES-GCM',length:256},false,['decrypt']);
+  const data=await crypto.subtle.decrypt({
+    name:'AES-GCM',iv:packed.slice(16,28),additionalData:enc.encode('EDE-studio-v1')
+  },key,packed.slice(28));
+  return new TextDecoder().decode(data);
+}
+window.addEventListener('pagehide',()=>{
+  leaving=true;
+  password.value='';
+  document.body.replaceChildren();
+});
+window.addEventListener('pageshow',event=>{
+  if(event.persisted)location.reload();
+});
+gate.onsubmit=async event=>{
+  event.preventDefault();
+  if(unlock.disabled || leaving)return;
+  if(!window.crypto?.subtle){
+    feedback.textContent='Open Studio over HTTPS to unlock it.';
+    return;
+  }
+  unlock.disabled=true;
+  feedback.textContent='Unlocking…';
+  password.removeAttribute('aria-invalid');
+  const opening=openForm(password.value);
+  password.value='';
+  let html;
+  try{
+    html=await opening;
+  }catch{
+    unlock.disabled=false;
+    feedback.textContent='Incorrect password. Please try again.';
+    password.setAttribute('aria-invalid','true');
+    password.focus();
+    return;
+  }
+  if(leaving)return;
+  password.value='';
+  document.body.innerHTML=html;
+  startStudio();
+  document.getElementById('title').focus({preventScroll:true});
+};
+
+function startStudio(){
 // Only the site bundle is copied. Browser storage and wallet sessions are never read.
 const coreFiles = [
   "index.html",
@@ -235,9 +296,8 @@ el('zip').onchange=async e=>{
   }catch(err){notify('Could not open this site. '+err.message,true)}
 };
 // Fetch the same version as the page when exporting static files through a CDN.
-const release = new URL(document.currentScript.src).search;
 async function fetchAsset(path,optional=false){
-  if(!optional && /\.(?:js|css)$/.test(path))path+=release;
+  if(!optional && /\.(?:js|css)$/.test(path))path+=path==='studio.js'?release:'?v=7db4c66';
   const res=await fetch(path,{cache:'no-store',mode:'same-origin',redirect:'error'});
   if(optional&&res.status===404)return null;
   if(!res.ok)throw Error('Could not read '+path+' ('+res.status+').');
@@ -284,6 +344,11 @@ async function exportSite(full){
 }
 el('export').onclick=()=>exportSite(true);
 el('update').onclick=()=>exportSite(false);
+el('lock').onclick=()=>{
+  if((changes||pending)&&!confirm('Lock Studio and discard unexported changes? Cancel to export first.'))return;
+  changes=pending=false;
+  location.reload();
+};
 window.addEventListener('beforeunload',event=>{
   if(changes||pending){event.preventDefault();event.returnValue=true}
 });
@@ -296,3 +361,6 @@ try{
   form.inert=true;
   el('export').disabled=el('update').disabled=true;
 }
+
+}
+})();

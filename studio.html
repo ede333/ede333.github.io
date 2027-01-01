@@ -51,35 +51,34 @@ button.primary:hover{background:#ddd}
 footer,p{color:#bbb}#message.error{color:#ff8964}
 .preview{background:#1c1c1c}.preview small{pointer-events:none}
 @media(max-width:570px){header button{font-size:13px}.actions #message{flex-basis:100%}.actions button{width:100%}.preview small{left:6px;bottom:6px;font-size:10px}.preview button{right:6px;bottom:6px;font-size:13px}}
+#access{display:flex;flex-direction:column;gap:12px;width:min(440px,100%);margin:clamp(64px,18svh,210px) auto 0}
+#access h1{align-self:center;font-size:clamp(64px,8vw,112px);margin:0 0 25px}
+#access label{font:12px monospace;text-transform:uppercase;letter-spacing:.04em;color:#bbb}
+#access .field{display:flex;align-items:center;border-bottom:1px solid #838383}
+#access .field:focus-within{border-color:white}
+#access input,#access button{border:0;padding:14px 0;background:none}
+#access input{min-width:0;outline:0;letter-spacing:.16em;font-size:18px}
+#access input::placeholder{font-size:16px;letter-spacing:-.025em;color:#999}
+#access button{white-space:nowrap}
+#access button span,#access button:hover,#feedback{color:#ff774e}
+#feedback{min-height:2em;font-size:14px;margin:0}
 </style></head>
 <body>
-<header><strong>EDE</strong><span class="meta">Studio / Portfolio editor</span>
-<button id="open">Open site ZIP</button><button id="assets">Import image folder</button>
-<input hidden id="zip" type="file" accept=".zip"><input hidden id="folder" type="file" webkitdirectory multiple></header>
-<div class="bar"><h1 id="heading">New project</h1>
-<select id="choose" aria-label="Select project"></select><button id="add">+ New project</button></div>
-<form id="editor">
-<div class="fields">
-<label>Title<input id="title" maxlength="70" required placeholder="Project title"></label>
-<label>Year<input id="year" type="number" min="1900" max="2200" required></label>
-<label class="wide">Category<select id="category"><option>Performance</option><option>Installation</option><option>Video</option></select></label>
-<label class="wide">Description<textarea id="description" rows="4" placeholder="What happens in this work?"></textarea></label>
-<label class="wide">Credits<input id="credits" placeholder="Collaborators, venue or production"></label>
-<label class="wide">YouTube link or video ID<input id="video" placeholder="https://youtu.be/…"></label>
-</div>
-<aside>
-<div class="preview"><img id="photo" hidden alt=""><small id="count">No photos</small><button type="button" id="pick">Choose photos</button></div>
-<input hidden id="files" type="file" accept=".jpg,.jpeg,.png,.webp,.avif,.gif" multiple>
-<div id="attachments"></div>
-<div id="frame"></div><small id="line"></small>
-<p id="hint">Select one or more photos, then click a thumbnail to set the cover.</p>
-</aside>
+<header><strong>EDE</strong><span class="meta">Studio / Portfolio editor</span></header>
+<main>
+<form id="access" method="post" autocomplete="off" data-form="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">
+  <h1>Studio</h1>
+  <label for="password">Password</label>
+  <div class="field">
+    <input id="password" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter password" required aria-describedby="feedback">
+    <button id="unlock" type="submit">Unlock <span aria-hidden="true">→</span></button>
+  </div>
+  <p id="feedback" role="status"></p>
+  <noscript>Enable JavaScript to unlock Studio.</noscript>
 </form>
-<div class="actions"><span id="message" role="status" aria-live="polite"></span>
-<button type="submit" form="editor" id="save">Save project</button><button id="export">Export site ZIP ↓</button><button class="primary" id="update">Export changes ↓</button></div>
-<footer>Save keeps edits in this tab. Export changes downloads the project list and added images for GitHub Pages. Upload the extracted files without deleting other files. Export site ZIP includes the encrypted archive and unlisted pages. Neither button publishes directly.</footer>
+</main>
 <script src="jszip.min.js?v=7db4c66"></script>
 <script src="catalog.js?v=7db4c66"></script>
 <script src="projects.js?v=7db4c66"></script>
-<script src="studio.js?v=7db4c66"></script>
+<script src="studio.js?v=studio-lock-1"></script>
 </body></html>
