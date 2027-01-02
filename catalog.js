@@ -59,6 +59,9 @@ const albums = [
 const portrait = "assets/img/about.jpeg";
 // Original image paths map to width, height and an optional smaller WebP copy.
 const photoInfo = {
+  "assets/img/arena/povoaarena.jpeg": [1448, 2048],
+  "assets/img/toros/poster.jpeg": [2480, 3508],
+  "assets/img/e2s/Captura de Ecrã (5).png": [1915, 1077],
   "assets/img/wakeup/DSCF0913.jpg": [1800, 1200, "preview/faf68b27311d6379.webp"],
   "assets/img/wakeup/DSCF0914.jpg": [1800, 1200, "preview/9218bbbf059e857d.webp"],
   "assets/img/datacInstal/IMGP0309.jpg": [1800, 1200, "preview/bb9f87aa39bcc3ef.webp"],
@@ -178,6 +181,11 @@ const photoInfo = {
 
 // Keep event posters separate from project photographs. Each group forms one row.
 const posterRows = [
+  [
+    {"archiveId": 1, "title": "Show (US) Around", "path": "assets/img/arena/povoaarena.jpeg", "event": "Póvoa Arena"},
+    {"archiveId": 10, "title": "UTÓROS", "path": "assets/img/toros/poster.jpeg", "event": "ESMAD"},
+    {"archiveId": 3, "title": "Escola Superior de Saúde", "path": "assets/img/e2s/Captura de Ecrã (5).png", "event": "45th anniversary · 23 Sep 2025"},
+  ],
   [
     {projectId:'08', path:'assets/img/meteorito/cartaz2.jpg', event:'MATS Day'},
     {projectId:'11', path:'assets/img/weightwater/matslab.png', event:'MATS Lab · Memória'},

@@ -275,7 +275,7 @@ function posterImage(path,alt=''){
   return `<img loading="lazy" decoding="async" width="${width}" height="${height}" ${preview?'srcset="'+preview+'"':''} src="${esc(path)}" alt="${esc(alt)}">`;
 }
 function posterLink(){
-  const samples=posterRows[0].slice(0,3);
+  const samples=posterRows.flat().filter(({path})=>photoInfo[path][0]<photoInfo[path][1]).slice(0,3);
   return `<a class="poster-link" href="${url('posters')}">
     <span>Posters<sup class="mono">(${num(posterRows.flat().length)})</sup></span>
     <span class="poster-samples">${samples.map(p=>posterImage(p.path)).join('')}</span>
@@ -285,18 +285,22 @@ function posterPage(){
   const about=`<a class="back-about" href="${url('about')}">${icon('prev')}About</a>`;
   main.innerHTML=`<div class="heading"><h1>Posters<sup class="mono">(${num(posterRows.flat().length)})</sup></h1>${about}</div>
     <section class="posters" aria-label="Event posters">${posterRows.map(row=>`
-      <div class="poster-row">${row.map(({projectId,path,event})=>{
+      <div class="poster-row">${row.map(({projectId,archiveId,title:posterTitle,path,event})=>{
         const item=projects.find(p=>p.id===projectId);
-        const title=item?.title||event;
+        const title=item?.title||posterTitle||event;
+        const href=item?url('project/'+projectId):archiveId?'arquivo.html#'+archiveId:'';
+        const caption=href
+          ? `<a class="poster-project" href="${href}" ${archiveId?'aria-label="'+esc(title)+' · Password required"':''}>${esc(title)}${icon('open')}</a>`
+          : `<span class="poster-project">${esc(title)}</span>`;
         const [width,height]=photoInfo[path];
-        const description=title+' — '+event;
+        const description=event&&title!==event?title+' — '+event:title;
         return `<div class="poster-item" style="flex-grow:${width/height}">
           <button type="button" class="poster-art" aria-label="Enlarge poster · ${esc(description)}">${posterImage(path,description)}</button>
-          ${item?`<a class="poster-project" href="${url('project/'+projectId)}">${esc(title)}${icon('open')}</a>`:''}
-          <div class="poster-event mono">${esc(event)}</div>
+          ${caption}
+          <div class="poster-event mono">${esc(event||'')}${archiveId?' · Archived':''}</div>
         </div>`;
       }).join('')}</div>`).join('')}</section>
-      <div class="poster-footer">${about}<a class="back-about" href="arquivo.html#posters">Archived posters${icon('open')}</a></div>`;
+      <div class="poster-footer">${about}<a class="back-about" href="arquivo.html">Archived Work${icon('open')}</a></div>`;
   const images=Array.from(main.querySelectorAll('.poster-art img'));
   images.forEach(img=>img.parentElement.onclick=()=>showPhoto(img,images));
 }
