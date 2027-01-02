@@ -59,9 +59,6 @@ const albums = [
 const portrait = "assets/img/about.jpeg";
 // Original image paths map to width, height and an optional smaller WebP copy.
 const photoInfo = {
-  "assets/img/arena/povoaarena.jpeg": [1448, 2048],
-  "assets/img/toros/poster.jpeg": [2480, 3508],
-  "assets/img/e2s/Captura de Ecrã (5).png": [1915, 1077],
   "assets/img/wakeup/DSCF0913.jpg": [1800, 1200, "preview/faf68b27311d6379.webp"],
   "assets/img/wakeup/DSCF0914.jpg": [1800, 1200, "preview/9218bbbf059e857d.webp"],
   "assets/img/datacInstal/IMGP0309.jpg": [1800, 1200, "preview/bb9f87aa39bcc3ef.webp"],
@@ -178,34 +175,3 @@ const photoInfo = {
   "assets/img/ilusionismo/3.jpeg": [3468, 4624],
   "assets/img/ilusionismo/5.jpeg": [3468, 3440]
 };
-
-// Keep event posters separate from project photographs. Each group forms one row.
-const posterRows = [
-  [
-    {"archiveId": 1, "title": "Show (US) Around", "path": "assets/img/arena/povoaarena.jpeg", "event": "Póvoa Arena"},
-    {"archiveId": 10, "title": "UTÓROS", "path": "assets/img/toros/poster.jpeg", "event": "ESMAD"},
-    {"archiveId": 3, "title": "Escola Superior de Saúde", "path": "assets/img/e2s/Captura de Ecrã (5).png", "event": "45th anniversary · 23 Sep 2025"},
-  ],
-  [
-    {projectId:'08', path:'assets/img/meteorito/cartaz2.jpg', event:'MATS Day'},
-    {projectId:'11', path:'assets/img/weightwater/matslab.png', event:'MATS Lab · Memória'},
-    {projectId:'12', path:'assets/img/univarios/RHMY6187.PNG', event:'Black Box'},
-    {projectId:'14', path:'assets/img/ontime/poster.png', event:'ESMAD'},
-  ],
-  [
-    {projectId:'13', path:'assets/img/scanner/poster1.jpg', event:'APUROS · Light'},
-    {projectId:'13', path:'assets/img/scanner/poster2.jpg', event:'APUROS · Dark'},
-    {projectId:'13', path:'assets/img/scanner/pems.jpg', event:'Porto Electronic Music Symposium'},
-  ],
-  [
-    {projectId:'08', path:'assets/img/meteorito/cartaz.jpg', event:'MATS Day · Square'},
-    {projectId:'17', path:'assets/img/diadaesmad/poster.png', event:'Techno Jam'},
-    {projectId:'17', path:'assets/img/diadaesmad/diadaesmad.png', event:'Dia da ESMAD'},
-  ],
-  [
-    {projectId:'15', path:'assets/img/25abril/poster.png', event:'25 April · Portrait'},
-    {projectId:'15', path:'assets/img/25abril/poster2.png', event:'25 April · Landscape'},
-    {projectId:'16', path:'assets/img/mediajam/intermidiartes2024.png', event:'INTERMEDIARTES'},
-    {projectId:'16', path:'assets/img/mediajam/madjamfest.jpeg', event:'MAD Jam Fest'},
-  ],
-];

@@ -118,7 +118,7 @@ const notify=(text,error=false)=>{
 };
 const pathOK=p=>typeof p==='string' && /^assets\/img\/[\p{L}\p{M}0-9 ._()\/-]+\.(?:png|webp|gif|avif|jpe?g|heic)$/iu.test(p)&&!p.includes('..');
 function references(items){
-  return new Set([portrait,...albums.map(a=>a.cover),...posterRows.flat().map(item=>item.path),...items.flatMap(p=>[p.cover,...p.photos])]);
+  return new Set([portrait,...albums.map(a=>a.cover),...items.flatMap(p=>[p.cover,...p.photos])]);
 }
 function readProjects(text){
   const prefix='const projects = ';

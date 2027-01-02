@@ -15,11 +15,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 
 function render(){
   if(!archive)return;
-  const isPosters=location.hash==='#posters' && archive.posters;
   const number=Number(location.hash.slice(1));
   const isWork=Number.isInteger(number)&&number>0&&number<=archive.pages.length;
-  byId('inside').querySelector('.bar a').hidden=!(isWork||isPosters);
-  content.innerHTML=isPosters ? archive.posters : isWork ? archive.pages[number-1] :
+  byId('inside').querySelector('.bar a').hidden=!isWork;
+  content.innerHTML=isWork ? archive.pages[number-1] :
     '<h1>Archived Work<sup>('+String(archive.pages.length).padStart(2,'0')+')</sup></h1><div class="rows">'+archive.listing+'</div>';
   const title=content.querySelector('h1');
   title.tabIndex=-1;
