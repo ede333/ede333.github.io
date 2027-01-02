@@ -298,10 +298,7 @@ const projects = [
     "cover": "assets/img/ilusionismo/4.jpeg",
     "photos": [
       "assets/img/ilusionismo/4.jpeg",
-      "assets/img/ilusionismo/2.jpeg",
-      "assets/img/ilusionismo/1.jpeg",
-      "assets/img/ilusionismo/3.jpeg",
-      "assets/img/ilusionismo/5.jpeg"
+      "assets/img/ilusionismo/2.jpeg"
     ]
   }
 ];

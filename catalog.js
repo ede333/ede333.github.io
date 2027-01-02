@@ -175,3 +175,29 @@ const photoInfo = {
   "assets/img/ilusionismo/3.jpeg": [3468, 4624],
   "assets/img/ilusionismo/5.jpeg": [3468, 3440]
 };
+
+// Keep event posters separate from project photographs. Each group forms one row.
+const posterRows = [
+  [
+    {projectId:'08', path:'assets/img/meteorito/cartaz2.jpg', event:'MATS Day'},
+    {projectId:'11', path:'assets/img/weightwater/matslab.png', event:'MATS Lab · Memória'},
+    {projectId:'12', path:'assets/img/univarios/RHMY6187.PNG', event:'Black Box'},
+    {projectId:'14', path:'assets/img/ontime/poster.png', event:'ESMAD'},
+  ],
+  [
+    {projectId:'13', path:'assets/img/scanner/poster1.jpg', event:'APUROS · Light'},
+    {projectId:'13', path:'assets/img/scanner/poster2.jpg', event:'APUROS · Dark'},
+    {projectId:'13', path:'assets/img/scanner/pems.jpg', event:'Porto Electronic Music Symposium'},
+  ],
+  [
+    {projectId:'08', path:'assets/img/meteorito/cartaz.jpg', event:'MATS Day · Square'},
+    {projectId:'17', path:'assets/img/diadaesmad/poster.png', event:'Techno Jam'},
+    {projectId:'17', path:'assets/img/diadaesmad/diadaesmad.png', event:'Dia da ESMAD'},
+  ],
+  [
+    {projectId:'15', path:'assets/img/25abril/poster.png', event:'25 April · Portrait'},
+    {projectId:'15', path:'assets/img/25abril/poster2.png', event:'25 April · Landscape'},
+    {projectId:'16', path:'assets/img/mediajam/intermidiartes2024.png', event:'INTERMEDIARTES'},
+    {projectId:'16', path:'assets/img/mediajam/madjamfest.jpeg', event:'MAD Jam Fest'},
+  ],
+];
